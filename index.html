@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 / 12 - ليكي إنتي وبس ✨</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'Cairo',sans-serif;background:linear-gradient(-45deg,#090514,#1e133c,#3b123f,#160d2b,#5c1130);background-size:400% 400%;animation:bg 14s ease infinite;color:#fff;overflow-x:hidden;display:flex;justify-content:center;align-items:center}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#c{position:fixed;inset:0;z-index:1;pointer-events:none}
+#box{position:relative;z-index:10;width:90%;max-width:420px;padding:48px 32px;border-radius:30px;background:rgba(12,8,28,.75);backdrop-filter:blur(22px);border:1px solid rgba(246,211,101,.45);box-shadow:0 25px 60px rgba(0,0,0,.7),inset 0 0 25px rgba(246,211,101,.1);text-align:center;transition:.7s cubic-bezier(.68,-.55,.265,1.55)}
+.crown{font-size:3.2rem;margin-bottom:12px;display:inline-block;animation:glow 2s infinite alternate}
+@keyframes glow{from{transform:scale(1);filter:drop-shadow(0 0 10px gold)}to{transform:scale(1.12);filter:drop-shadow(0 0 25px #ff758c)}}
+#box h2{font-family:'Amiri',serif;font-size:2.4rem;background:linear-gradient(to right,#f6d365,#fda085,#ff758c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+#box p{color:#d1d1e0;font-size:.95rem;margin-bottom:25px}
+input{width:100%;padding:15px;border-radius:50px;border:1px solid rgba(246,211,101,.4);background:rgba(255,255,255,.07);color:#fff;font-size:1.1rem;text-align:center;outline:none;letter-spacing:3px;margin-bottom:18px;transition:.3s}
+input::placeholder{letter-spacing:0;color:rgba(255,255,255,.5)}
+input:focus{border-color:#f6d365;box-shadow:0 0 22px rgba(246,211,101,.35)}
+button{width:100%;padding:15px;border-radius:50px;border:none;background:linear-gradient(45deg,#d4af37,#f6d365,#ff758c);background-size:200% auto;color:#1a0b2e;font-family:'Cairo';font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(212,175,55,.4);transition:.4s}
+button:hover{background-position:right center;transform:translateY(-3px)}
+#err{color:#ff6b81;margin-top:14px;font-size:.9rem;font-weight:700;opacity:0;transition:.3s}
+.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+#main{display:none;position:relative;z-index:10;width:92%;max-width:780px;margin:45px auto;padding:50px 38px;border-radius:35px;background:rgba(12,8,28,.8);backdrop-filter:blur(25px);border:1px solid rgba(246,211,101,.45);box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 40px rgba(246,211,101,.08);opacity:0;transform:translateY(35px);transition:1s}
+.hero{text-align:center;margin-bottom:30px}
+.badge{display:inline-block;padding:7px 28px;border-radius:50px;border:1px solid #f6d365;background:rgba(246,211,101,.1);color:#f6d365;font-weight:800;font-size:1.15rem;letter-spacing:4px;margin-bottom:18px;box-shadow:0 0 20px rgba(246,211,101,.2)}
+.pulse-heart{font-size:3.5rem;margin:5px 0 15px;display:inline-block;animation:beat 1.3s infinite ease-in-out;filter:drop-shadow(0 0 20px rgba(255,117,140,.7))}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(1.05)}}
+.hero h1{font-family:'Amiri',serif;font-size:2.9rem;background:linear-gradient(to right,#fff,#f6d365,#ff9a9e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.45}
+.divider{height:2px;width:65%;margin:25px auto;background:linear-gradient(to right,transparent,#f6d365,transparent);opacity:.6}
+.letter{background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid rgba(246,211,101,.2);border-radius:25px;padding:35px 30px;box-shadow:inset 0 0 30px rgba(0,0,0,.4)}
+.letter p{font-size:1.18rem;line-height:2.15;color:#f3f3f8;margin-bottom:22px;text-align:justify}
+.hl{color:#f6d365;font-weight:800}
+.sign{margin-top:28px;text-align:left;font-family:'Amiri',serif;font-size:2rem;color:#ff9a9e;text-shadow:0 0 15px rgba(255,154,158,.4)}
+@media(max-width:600px){.hero h1{font-size:2.1rem}#main{padding:32px 20px}.letter{padding:22px 18px}.letter p{font-size:1.05rem;line-height:1.95}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="box">
+<div class="crown">👑</div>
+<h2>عالمنا الخاص 12/12</h2>
+<p>المكان ده اتصمم عشانك إنتي وبس.. اكتبي كلمة السر عشان تدخلي</p>
+<input type="password" id="pw" placeholder="كلمة السر...">
+<button id="btn">افتحي الرسالة ✨</button>
+<div id="err">كلمة السر غلط يا روحي.. جربي تاني ❤️</div>
+</div>
+
+<div id="main">
+<div class="hero">
+<div class="badge">✨ 12 / 12 ✨</div><br>
+<div class="pulse-heart">💖</div>
+<h1>كل سنة وإنتي ملكة قلبي وأجمل حكاية في عمري</h1>
+</div>
+
+<div class="divider"></div>
+
+<div class="letter">
+<p>النهاردة <span class="hl">12/12</span>، تاريخ مميز الكل بيقف عنده عشان أرقامه متشابهة، بس بالنسبة لي اليوم ده مش مجرد رقم حلو في النتيجة، اليوم ده هو فرصة أقولك فيها قد إيه وجودك في حياتي هو أعظم نعمة ربنا رزقني بيها. حبيت أعملك المكان الخاص ده عشان يفضل ذكرى عايشة بينا، كل ما تفتحيه تفتكري إنك أغلى حاجة في دنيتي.</p>
+<p>من يوم ما عرفتك وكل تفاصيل حياتي اتغيرت للأجمل. بقيت بشوف الدنيا بعيون كلها أمل، وبقيت متأكد إن مهما كانت الأيام صعبة أو مليانة ضغوط، مجرد ضحكة منك أو كلمة بصوتك كفيلة تنسيني الدنيا وما فيها. إنتي مش بس حبيبتي، إنتي صاحبتي، وسندي، والمكان الوحيد اللي بلاقي فيه راحتي وهدوئي من غير أي مجهود.</p>
+<p>بحب فيكي طيبتك، عفويتك، اهتمامك بأصغر تفاصيلي، وحتى زعلك البسيط اللي بيخليني أحبك أكتر وأتعلق بيكي كل يوم عن اللي قبله. في اليوم المميز ده، بدعي ربنا من كل قلبي إنه يديمك نعمة في حياتي، ويحققلك كل أحلامك، ويجعلني دايماً سبب في سعادتك وفرحة قلبك زي ما إنتي دايماً سبب في سعادتي.</p>
+<p>بوعدك إني هفضل جنبك في كل خطوة، في الفرح قبل الحزن، وهفضل دايماً ضهرك وأمانك مهما حصل. كل <span class="hl">12/12</span> وإحنا مع بعض، وكل سنة وإنتي منورة حياتي ومالية قلبي حب. بحبك فوق الوصف.</p>
+<div class="sign">حبيبك للأبد ❤️</div>
+</div>
+</div>
+
+<script>
+const pw=document.getElementById('pw'),btn=document.getElementById('btn'),box=document.getElementById('box'),main=document.getElementById('main'),err=document.getElementById('err');
+function check(){if(pw.value.trim().toLowerCase()==='love'){box.style.opacity='0';box.style.transform='scale(.85)';burst();setTimeout(()=>{box.style.display='none';document.body.style.alignItems='flex-start';main.style.display='block';setTimeout(()=>{main.style.opacity='1';main.style.transform='translateY(0)'},50)},600)}else{err.style.opacity='1';box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');pw.value='';pw.focus()}}
+btn.onclick=check;pw.onkeydown=e=>{if(e.key==='Enter')check()};
+const c=document.getElementById('c'),ctx=c.getContext('2d');let w,h,pts=[];
+function rsz(){w=c.width=innerWidth;h=c.height=innerHeight}window.onresize=rsz;rsz();
+class P{constructor(b){this.rst(b)}rst(b){this.x=b?w/2:Math.random()*w;this.y=b?h/2:h+Math.random()*100;this.s=Math.random()*14+8;this.vy=b?(Math.random()-.5)*12:-(Math.random()*1.5+.5);this.vx=b?(Math.random()-.5)*12:(Math.random()-.5)*.8;this.a=Math.random()*.6+.3;this.t=Math.random()>.35?'♥':'✦';this.col=Math.random()>.5?'#f6d365':'#ff758c';this.b=b}upd(){this.x+=this.vx;this.y+=this.vy;if(this.b)this.a-=.015;else if(this.y<-30)this.rst(0)}drw(){if(this.a<=0)return;ctx.save();ctx.globalAlpha=this.a;ctx.fillStyle=this.col;ctx.shadowBlur=15;ctx.shadowColor=this.col;ctx.font=this.s+'px Arial';ctx.fillText(this.t,this.x,this.y);ctx.restore()}}
+for(let i=0;i<60;i++){let p=new P(0);p.y=Math.random()*h;pts.push(p)}
+function burst(){for(let i=0;i<45;i++)pts.push(new P(1))}
+function anim(){ctx.clearRect(0,0,w,h);pts=pts.filter(p=>!p.b||p.a>0);pts.forEach(p=>{p.upd();p.drw()});requestAnimationFrame(anim)}anim();
+</script>
+</body>
+</html>
